@@ -3,8 +3,7 @@ import fetchText from './fetch-text.js'
 
 const GIT_DOCUMENTATION_URL = 'https://git-scm.com/docs/githooks'
 const cheerioObjectToArray = (elements, $) =>
-  // eslint-disable-next-line unicorn/prefer-spread
-  Array.from(elements).map((element) => $(element))
+  Array.from(elements, (element) => $(element))
 
 async function fetchData() {
   const html = await fetchText(GIT_DOCUMENTATION_URL)

@@ -22,7 +22,6 @@ function* getHooks(text) {
         nextLine === '-'.repeat(HOOKS_START_MARK.length)
       ) {
         foundHooksStartMark = true
-        // eslint-disable-next-line sonarjs/updated-loop-counter
         index += 1
       }
 
@@ -32,7 +31,6 @@ function* getHooks(text) {
     if (/^[\da-z-]+$/u.test(line) && nextLine === '~'.repeat(line.length)) {
       yield line
 
-      // eslint-disable-next-line sonarjs/updated-loop-counter
       index += 1
     }
   }
