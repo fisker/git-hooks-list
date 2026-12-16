@@ -6,7 +6,7 @@ List of Git hooks.
 import gitHooks from 'git-hooks-list'
 
 console.log(gitHooks)
-//=> ['applypatch-msg', 'pre-applypatch', 'post-applypatch', ... 25 more items]
+//=> ['applypatch-msg', 'pre-applypatch', 'post-applypatch', ... 26 more items]
 ```
 */
 declare const gitHooks: readonly [
@@ -28,6 +28,7 @@ declare const gitHooks: readonly [
   'post-receive',
   'post-update',
   'reference-transaction',
+  'receive-report',
   'push-to-checkout',
   'pre-auto-gc',
   'post-rewrite',

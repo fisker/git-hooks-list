@@ -17,6 +17,7 @@
   "post-receive",
   "post-update",
   "reference-transaction",
+  "receive-report",
   "push-to-checkout",
   "pre-auto-gc",
   "post-rewrite",
