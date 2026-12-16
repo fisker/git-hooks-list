@@ -26,20 +26,18 @@ jobs:
         #     node_version: "12"
     name: Node.js ${{ matrix.node_version }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    env:
-      YARN_ENABLE_IMMUTABLE_INSTALLS: false
     # needs: [build]
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node_version }}
 
       - name: Install Dependencies
-        run: yarn
+        run: yarn --no-immutable
 
       # - name: Download Artifact
       #   uses: actions/download-artifact@v4
@@ -50,7 +48,7 @@ jobs:
       - name: Run Test
         run: yarn test-coverage
 
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         with:
           fail_ci_if_error: true
           disable_search: true
@@ -60,17 +58,15 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-latest
-    env:
-      YARN_ENABLE_IMMUTABLE_INSTALLS: false
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
 
       - name: Install Dependencies
-        run: yarn
+        run: yarn --no-immutable
 
       - name: Run Lint
         run: yarn lint
@@ -78,8 +74,6 @@ jobs:
   # build:
   #   name: Build
   #   runs-on: ubuntu-latest
-  #   env:
-  #     YARN_ENABLE_IMMUTABLE_INSTALLS: false
   #   steps:
   #     - name: Checkout
   #       uses: actions/checkout@v4
@@ -88,7 +82,7 @@ jobs:
   #       uses: actions/setup-node@v4
 
   #     - name: Install Dependencies
-  #       run: yarn
+  #       run: yarn --no-immutable
 
   #     - name: Build Package
   #       run: yarn build
