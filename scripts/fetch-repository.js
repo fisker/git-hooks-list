@@ -3,7 +3,10 @@ import fetchText from './fetch-text.js'
 const SOURCE_URLS = [
   'https://raw.githubusercontent.com/git/git/HEAD/Documentation/githooks.adoc',
   // 'https://cdn.jsdelivr.net/gh/git/git/Documentation/githooks.adoc',
-  'https://gh-proxy.com/github.com/git/git/blob/HEAD/Documentation/githooks.adoc',
+  'https://gh-proxy.org/https://raw.githubusercontent.com/git/git/HEAD/Documentation/githooks.adoc',
+  'https://v4.gh-proxy.org/https://raw.githubusercontent.com/git/git/HEAD/Documentation/githooks.adoc',
+  'https://v6.gh-proxy.org/https://raw.githubusercontent.com/git/git/HEAD/Documentation/githooks.adoc',
+  'https://cdn.gh-proxy.org/https://raw.githubusercontent.com/git/git/HEAD/Documentation/githooks.adoc',
 ]
 
 const HOOKS_START_MARK = 'HOOKS'
