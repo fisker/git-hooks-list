@@ -53,7 +53,6 @@
     "lint:markdown": "markdownlint-cli2",
     "lint:package-json": "yarn run fix:package-json --check",
     "lint:prettier": "prettier . --check",
-    "prepare": "husky",
     "release": "run-s lint test fix dist",
     "test": "node --test",
     "test-coverage": "c8 yarn test",
@@ -70,7 +69,6 @@
   },
   "devDependencies": {
     "@fisker/eslint-config": "16.1.1",
-    "@fisker/husky-config": "5.0.0",
     "@fisker/markdownlint-cli2-config": "0.1.0",
     "@fisker/prettier-config": "6.0.1",
     "@fisker/release-it-config": "6.0.2",
