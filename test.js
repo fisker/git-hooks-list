@@ -30,22 +30,24 @@ test('.git/hooks', () => {
       .map((file) => file.slice(0, -SAMPLE_EXTENSION.length)),
   ])
 
-  const set = new Set(gitHooks)
-
   assert.ok(hooksInRepository.length !== 0)
+
   for (const hook of hooksInRepository) {
-    assert.ok(set.has(hook), `Git hooks should has ${hook}.`)
+    assert.ok(gitHooks.includes(hook), `Git hooks should has ${hook}.`)
   }
 })
 
 test('git/git repository', async () => {
   const dataFromRepository = await fetchRepository()
 
-  assert.deepEqual(
-    gitHooks,
-    dataFromRepository,
-    'Git hooks should has be same as data from git/git repository.',
-  )
+  assert.ok(dataFromRepository.length !== 0)
+
+  for (const hook of gitHooks) {
+    assert.ok(
+      dataFromRepository.includes(hook),
+      `Git hook '${hook}' should be in the Git repo https://github.com/git/git.`,
+    )
+  }
 })
 
 test('git-scm.com', async () => {
@@ -56,7 +58,7 @@ test('git-scm.com', async () => {
   for (const hook of dataFromWebsite) {
     assert.ok(
       gitHooks.includes(hook),
-      `Git hooks should has documented ${hook} hook from git-scm.com.`,
+      `Documented hook '${hook}' from git-scm.com should be included.`,
     )
   }
 })

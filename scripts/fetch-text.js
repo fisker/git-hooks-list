@@ -29,6 +29,11 @@ async function fetchText(url) {
   }
 
   const response = await fetch(url)
+
+  if (!response.ok) {
+    throw new Error(`fetch '${url}' failure.`)
+  }
+
   const text = await response.text()
 
   await fs.mkdir(CACHE_DIRECTORY, {recursive: true})
