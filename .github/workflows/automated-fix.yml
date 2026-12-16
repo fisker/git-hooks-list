@@ -9,6 +9,7 @@ concurrency:
 
 jobs:
   fix:
-    if: github.repository == 'fisker/git-hooks-list'
+    if: ${{ !github.event.repository.fork }}
     name: Run automated fix
+    permissions: {}
     uses: fisker/shared-workflows/.github/workflows/automated-fix.yml@main

@@ -7,19 +7,27 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   publish:
+    if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
     permissions:
       id-token: write
-      contents: read
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: "lts/*"
-      - run: npm pkg delete scripts devDependencies packageManager c8
-      - run: |
-          node --version
-          npm --version
-      - run: npm publish
+
+      - name: Install Dependencies
+        run: yarn --no-immutable
+
+      - name: Publish to NPM
+        run: npm publish
