@@ -32,7 +32,7 @@ function* getHooks(text) {
     }
 
     if (!(/^[\da-z-]+$/u.test(line) && nextLine === '~'.repeat(line.length))) {
-      continue;
+      continue
     }
 
     yield line
