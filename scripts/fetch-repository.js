@@ -31,11 +31,13 @@ function* getHooks(text) {
       continue
     }
 
-    if (/^[\da-z-]+$/u.test(line) && nextLine === '~'.repeat(line.length)) {
-      yield line
-
-      index += 1
+    if (!(/^[\da-z-]+$/u.test(line) && nextLine === '~'.repeat(line.length))) {
+      continue
     }
+
+    yield line
+
+    index += 1
   }
 }
 
