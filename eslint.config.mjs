@@ -4,15 +4,7 @@ export default [
   ...fiskerEslintConfig,
   {
     rules: {
-      'unicorn/name-replacements': [
-        'error',
-        {
-          replacements: {
-            repository: false,
-          },
-        },
-      ],
-      'unicorn/consistent-boolean-name': 'off',
+      'unicorn/prefer-continue': 'off',
     },
   },
 ]
